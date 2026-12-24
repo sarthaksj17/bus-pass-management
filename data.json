@@ -1,0 +1,210 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "name": "Administrator",
+      "email": "admin@buspass.com",
+      "phone": "+1 555-0101",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "manager",
+      "password": "manager123",
+      "name": "Sarah Wilson",
+      "email": "sarah.wilson@buspass.com",
+      "phone": "+1 555-0102",
+      "role": "manager"
+    },
+    {
+      "id": 3,
+      "username": "demo",
+      "password": "demo123",
+      "name": "Demo User",
+      "email": "demo@buspass.com",
+      "phone": "+1 555-0103",
+      "role": "user"
+    }
+  ],
+  "passes": [
+    {
+      "id": "BP001",
+      "passenger": "Alice Johnson",
+      "passengerId": "P001",
+      "type": "Monthly",
+      "route": "Route A (City Center)",
+      "validFrom": "2024-12-01",
+      "validTo": "2024-12-31",
+      "price": 25.00,
+      "status": "active",
+      "createdAt": "2024-11-15T10:30:00Z",
+      "createdBy": 1
+    },
+    {
+      "id": "BP002",
+      "passenger": "Bob Smith",
+      "passengerId": "P002",
+      "type": "Student",
+      "route": "Route B (Suburbs)",
+      "validFrom": "2024-12-01",
+      "validTo": "2025-01-31",
+      "price": 15.00,
+      "status": "active",
+      "createdAt": "2024-11-16T14:20:00Z",
+      "createdBy": 2
+    },
+    {
+      "id": "BP003",
+      "passenger": "Carol Davis",
+      "passengerId": "P003",
+      "type": "Quarterly",
+      "route": "Route C (Airport)",
+      "validFrom": "2024-11-01",
+      "validTo": "2025-01-31",
+      "price": 65.00,
+      "status": "expiring",
+      "createdAt": "2024-11-01T09:15:00Z",
+      "createdBy": 1
+    },
+    {
+      "id": "BP004",
+      "passenger": "David Brown",
+      "passengerId": "P004",
+      "type": "Annual",
+      "route": "Route A (City Center)",
+      "validFrom": "2024-11-01",
+      "validTo": "2025-10-31",
+      "price": 250.00,
+      "status": "active",
+      "createdAt": "2024-10-28T16:45:00Z",
+      "createdBy": 2
+    },
+    {
+      "id": "BP005",
+      "passenger": "Eva Martinez",
+      "passengerId": "P005",
+      "type": "Monthly",
+      "route": "Route B (Suburbs)",
+      "validFrom": "2024-11-20",
+      "validTo": "2024-12-19",
+      "price": 25.00,
+      "status": "active",
+      "createdAt": "2024-11-20T11:10:00Z",
+      "createdBy": 1
+    },
+    {
+      "id": "BP006",
+      "passenger": "Frank Wilson",
+      "passengerId": "P006",
+      "type": "Student",
+      "route": "Route C (Airport)",
+      "validFrom": "2024-11-10",
+      "validTo": "2024-12-09",
+      "price": 15.00,
+      "status": "expiring",
+      "createdAt": "2024-11-10T13:25:00Z",
+      "createdBy": 3
+    },
+    {
+      "id": "BP007",
+      "passenger": "Grace Lee",
+      "passengerId": "P007",
+      "type": "Monthly",
+      "route": "Route A (City Center)",
+      "validFrom": "2024-10-15",
+      "validTo": "2024-11-14",
+      "price": 25.00,
+      "status": "expired",
+      "createdAt": "2024-10-15T08:50:00Z",
+      "createdBy": 2
+    }
+  ],
+  "routes": [
+    {
+      "id": "R001",
+      "name": "Route A (City Center)",
+      "description": "Main city routes covering downtown areas",
+      "stops": 25,
+      "distance": "15 km",
+      "frequency": "Every 10 mins"
+    },
+    {
+      "id": "R002",
+      "name": "Route B (Suburbs)",
+      "description": "Suburban routes connecting residential areas",
+      "stops": 32,
+      "distance": "28 km",
+      "frequency": "Every 15 mins"
+    },
+    {
+      "id": "R003",
+      "name": "Route C (Airport)",
+      "description": "Airport express service",
+      "stops": 12,
+      "distance": "35 km",
+      "frequency": "Every 20 mins"
+    },
+    {
+      "id": "R004",
+      "name": "Route D (University)",
+      "description": "University campus shuttle",
+      "stops": 18,
+      "distance": "12 km",
+      "frequency": "Every 8 mins"
+    }
+  ],
+  "passTypes": [
+    {
+      "id": "PT001",
+      "name": "Monthly",
+      "durationDays": 30,
+      "price": 25.00,
+      "description": "Valid for 30 days"
+    },
+    {
+      "id": "PT002",
+      "name": "Quarterly",
+      "durationDays": 90,
+      "price": 65.00,
+      "description": "Valid for 90 days"
+    },
+    {
+      "id": "PT003",
+      "name": "Annual",
+      "durationDays": 365,
+      "price": 250.00,
+      "description": "Valid for 1 year"
+    },
+    {
+      "id": "PT004",
+      "name": "Student",
+      "durationDays": 30,
+      "price": 15.00,
+      "description": "Student discount - 30 days"
+    },
+    {
+      "id": "PT005",
+      "name": "Senior",
+      "durationDays": 30,
+      "price": 18.00,
+      "description": "Senior citizen discount - 30 days"
+    }
+  ],
+  "config": {
+    "appName": "BusPass Pro",
+    "version": "2.0.0",
+    "expiringThresholdDays": 7,
+    "currency": "USD",
+    "dateFormat": "YYYY-MM-DD",
+    "supportEmail": "support@buspass.com"
+  },
+  "stats": {
+    "totalRevenue": 495.00,
+    "totalPassesIssued": 7,
+    "activePasses": 4,
+    "expiringSoon": 2,
+    "expiredPasses": 1
+  }
+}

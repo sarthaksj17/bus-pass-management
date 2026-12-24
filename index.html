@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Pass Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo">
+                    <i class="fas fa-bus"></i>
+                    <h1>BusPass Pro</h1>
+                </div>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login</button>
+                    <div class="demo-link">
+                        <a href="#" onclick="demoLogin()">Demo Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-bus"></i>
+                BusPass Pro
+            </div>
+            <div class="nav-actions">
+                <span id="userNameNav" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPasses">0</h3>
+                        <p>Total Passes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="activePasses">0</h3>
+                        <p>Active Passes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 id="expiringSoon">0</h3>
+                        <p>Expiring Soon</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-ticket-alt"></i> Quick Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn-quick" onclick="showPage('passManagement')">
+                            <i class="fas fa-plus"></i> Add New Pass
+                        </button>
+                        <button class="btn-quick" onclick="showPage('profile')">
+                            <i class="fas fa-user-edit"></i> Manage Profile
+                        </button>
+                    </div>
+                </div>
+                <div class="card recent-passes">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list"></i> Recent Passes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentPassesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pass Management Page -->
+    <div id="passManagementPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-arrow-left"></i>
+                <span onclick="showPage('dashboard')">Back to Dashboard</span>
+            </div>
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h2><i class="fas fa-ticket-alt"></i> Pass Management</h2>
+                <button class="btn-primary" onclick="showAddPassModal()">
+                    <i class="fas fa-plus"></i> Add New Pass
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="passesTable">
+                    <thead>
+                        <tr>
+                            <th>Pass ID</th>
+                            <th>Passenger</th>
+                            <th>Type</th>
+                            <th>Route</th>
+                            <th>Valid From</th>
+                            <th>Valid To</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-arrow-left"></i>
+                <span onclick="showPage('dashboard')">Back to Dashboard</span>
+            </div>
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h2><i class="fas fa-user"></i> Profile</h2>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="profileName">John Doe</h3>
+                    <p id="profileEmail">john.doe@email.com</p>
+                    
+                    <form id="profileForm">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="editName" value="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="editEmail" value="john.doe@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <input type="tel" id="editPhone" value="+1 234 567 8900">
+                        </div>
+                        <button type="submit" class="btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Pass Modal -->
+    <div id="passModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Pass</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="passForm">
+                <div class="input-group">
+                    <label>Passenger Name</label>
+                    <input type="text" id="passengerName" required>
+                </div>
+                <div class="input-group">
+                    <label>Pass Type</label>
+                    <select id="passType" required>
+                        <option value="">Select Type</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Annual">Annual</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Route</label>
+                    <select id="route" required>
+                        <option value="">Select Route</option>
+                        <option value="Route A (City Center)">Route A (City Center)</option>
+                        <option value="Route B (Suburbs)">Route B (Suburbs)</option>
+                        <option value="Route C (Airport)">Route C (Airport)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Valid From</label>
+                    <input type="date" id="validFrom" required>
+                </div>
+                <div class="input-group">
+                    <label>Valid To</label>
+                    <input type="date" id="validTo" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Pass</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
